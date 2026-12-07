@@ -1,54 +1,16 @@
-from django.shortcuts import render
-from django.views import View
-
-
-
-# function based view
-def welcome(request):
-
-    context = {
-        'name': 'Swapnali',
-        'role': 'Python Developer',
-        'experience': '2.6 Years',
-        'message': 'Welcome to Django Learning!!!!!!!!!',
-    }
-
-    return render(request, 'welcome.html', context)
-
-# Class Based View
-class WelcomeCBV(View):
-
-    def get(self, request):
-
-        context = {
-            'name': 'Swapnali',
-            'role': 'Python Developer',
-            'message': 'Welcome using Class Based View'
-        }
-
-        return render(request, 'cbv_welcome.html', context)
-    
-
-
-# form view
-from django.views.generic.edit import FormView
-from django.urls import reverse_lazy
+from django.shortcuts import render, redirect
 from .forms import EmployeeForm
 
+def employee_create(request):
 
-class EmployeeCreateView(FormView):
+    if request.method == 'POST':
+        form = EmployeeForm(request.POST)
 
-    template_name = 'employee_form.html'
+        if form.is_valid():
+            form.save()
+            return redirect('welcome')
 
-    form_class = EmployeeForm
+    else:
+        form = EmployeeForm()
 
-    success_url = reverse_lazy('employee_create')
-
-    def form_valid(self, form):
-
-        print(form.cleaned_data)
-
-        return super().form_valid(form)
-    
-# create views
-
+    return render(request, 'welcome.html', {'form': form})

@@ -1,13 +1,13 @@
 from django.urls import path
 from . import views
-from .views import EmployeeCreateView
+from .views import employee_create
 
 urlpatterns = [
-    path('', views.welcome, name='welcome'),
-    path('cbv/', views.WelcomeCBV.as_view(), name='cbv_welcome'),
+    
+   
     path(
-        'employee/create/',
-        views.EmployeeCreateView.as_view(),
+        '',
+        views.employee_create,
         name='employee_create'
     )
 ]
