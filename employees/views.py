@@ -46,16 +46,9 @@ class EmployeeCreateView(FormView):
 
     def form_valid(self, form):
 
-        username = form.cleaned_data['username']
-        email = form.cleaned_data['email']
-        department = form.cleaned_data['department']
-        salary = form.cleaned_data['salary']
-
-        print("Employee Created Successfully")
-        print(username, email, department, salary)
+        print(form.cleaned_data)
 
         return super().form_valid(form)
-    
     
 # create views
 
