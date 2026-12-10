@@ -1,0 +1,22 @@
+<h1>Employees</h1>
+<ul>
+  {% for emp in employees %}
+    <li>
+      <a href="{% url 'employee_detail' emp.pk %}">{{ emp.name }}</a> - {{ emp.department }}
+    </li>
+  {% empty %}
+    <li>No employees found.</li>
+  {% endfor %}
+</ul>
+
+{% if is_paginated %}
+  {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+  {% endif %}
+  Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+  {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}">Next</a>
+  {% endif %}
+{% endif %}
+
+{# <a href="{% url 'employee_create' %}">Add Employee</a> #}

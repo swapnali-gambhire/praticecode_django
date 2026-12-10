@@ -19,5 +19,6 @@ from employees import views
 from django.urls import path, include
 urlpatterns = [
     # path('admin/', admin.site.urls),
-    path('', include('employees.urls'))
+    path('', include('employees.urls')),
+    path('admin/', admin.site.urls),
 ]
