@@ -63,6 +63,30 @@ from django.views.generic import RedirectView
 class HomeRedirectView(RedirectView):
     pattern_name = 'all_employees'   # URL name to redirect to
     permanent = False                # False = 302, True = 301
+    
+# CRUD views
+from django.urls import reverse_lazy
+from django.views.generic import CreateView, UpdateView, DeleteView
+
+# CREATE
+class EmployeeCreateView(CreateView):
+    model = Employee
+    form_class = EmployeeForm
+    template_name = 'employee_form.html'
+    success_url = reverse_lazy('all_employees')
+
+# UPDATE
+class EmployeeUpdateView(UpdateView):
+    model = Employee
+    form_class = EmployeeForm
+    template_name = 'employee_form.html'
+    success_url = reverse_lazy('all_employees')
+
+# DELETE
+class EmployeeDeleteView(DeleteView):
+    model = Employee
+    template_name = 'employee_confirm_delete.html'
+    success_url = reverse_lazy('all_employees')
 
 # 
 #     form = EmployeeForm(request.POST or None)

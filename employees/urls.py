@@ -12,7 +12,10 @@ urlpatterns = [
     path('employees/', views.EmployeeListView.as_view(), name='all_employees'),
     path('employees/<int:pk>/', views.EmployeeDetailView.as_view(), name='employee_detail'),
     path('', views.HomeRedirectView.as_view(), name='home'),
-    # path( 
+    path('employees/add/', views.EmployeeCreateView.as_view(), name='employee_create'),
+    path('employees/<int:pk>/edit/', views.EmployeeUpdateView.as_view(), name='employee_update'),
+    path('employees/<int:pk>/delete/', views.EmployeeDeleteView.as_view(), name='employee_delete'),
+        # path( 
     #     '',
     #     views.employee_create,
     #     name='employee_create'

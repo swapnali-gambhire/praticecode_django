@@ -1,6 +1,30 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <title>{% if object %}Edit Employee{% else %}Create Employee{% endif %}</title>
+</head>
+<body>
+
+    <h1>{% if object %}Edit {{ object.name }}{% else %}Create Employee{% endif %}</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <a href="{% url 'all_employees' %}">Back to list</a>
+
+</body>
+</html>
+
+{% comment %} <!DOCTYPE html>
+<html>
+<head>
     <title>Employee Form</title>
 </head>
 <body>
@@ -18,4 +42,4 @@
     </form>
 
 </body>
-</html>
+</html> {% endcomment %}
