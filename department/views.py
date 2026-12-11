@@ -25,3 +25,50 @@ def department_manager(request):
 
     return render(request, 'department_manager.html', context)
 
+
+##### one to many ####
+
+from .models import Department, DepartmentManager, DepartmentEmployee
+from django.shortcuts import render
+
+def department_employee(request):
+
+    # Get existing department
+    dept = Department.objects.get(
+        department_code="PY01"
+    )
+
+    # Create first employee
+    emp1 = DepartmentEmployee.objects.create(
+        employee_name="Rahul",
+        email="rahul@gmail.com",
+        age=25,
+        department=dept
+    )
+
+    # Create second employee
+    emp2 = DepartmentEmployee.objects.create(
+        employee_name="Priya",
+        email="priya@gmail.com",
+        age=26,
+        department=dept
+    )
+
+    # Get all employees of department
+    employees = dept.employees.all()
+
+    # Get department of employee
+    employee_department = emp1.department
+
+    context = {
+        'dept': dept,
+        'employees': employees,
+        'employee_department': employee_department
+    }
+
+    return render(
+        request,
+        'department_employee.html',
+        context
+    )
+

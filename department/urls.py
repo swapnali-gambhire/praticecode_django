@@ -7,4 +7,9 @@ urlpatterns = [
         views.department_manager,
         name='department_manager'
     ),
+     path(
+        'employees/',
+        views.department_employee,
+        name='department_employee'
+    ),
 ]

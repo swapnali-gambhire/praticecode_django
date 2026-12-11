@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Department Employees</title>
+</head>
+<body>
+
+    <h2>Department Details</h2>
+
+    <p>Department: {{ dept.department_name }}</p>
+
+    <h2>Employee List</h2>
+
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Age</th>
+        </tr>
+
+        {% for emp in employees %}
+        <tr>
+            <td>{{ emp.employee_name }}</td>
+            <td>{{ emp.email }}</td>
+            <td>{{ emp.age }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <h2>Employee Department</h2>
+
+    <p>{{ employee_department.department_name }}</p>
+
+</body>
+</html>
