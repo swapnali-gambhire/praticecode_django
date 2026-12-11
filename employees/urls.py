@@ -19,6 +19,8 @@ urlpatterns = [
     ### orm queries
     path('employee/create/', views.employee_create, name='employee_create'),
     path('employee/update/<int:id>/', views.employee_update, name='employee_update'),
+    path('employee/list/', views.employee_list, name='employee_list'),
+    path('employee/delete/<int:id>/', views.employee_delete, name='employee_delete'),
         # path( 
     #     '',
     #     views.employee_create,

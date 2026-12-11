@@ -133,6 +133,31 @@ def employee_update(request, id):
     return render(request, 'employee_update.html', {
         'employee': employee
     })
+    
+# read all
+def employee_list(request):
+
+    employees = Employee.objects.all()
+
+    return render(request, 'employee_list.html', {
+        'employees': employees
+    })
+# delete employee
+def employee_delete(request, id):
+
+    employee = Employee.objects.get(id=id)
+
+    if request.method == 'POST':
+
+        employee.delete()
+
+        return render(request, 'employee_delete.html', {
+            'message': 'Employee deleted successfully!'
+        })
+
+    return render(request, 'employee_delete.html', {
+        'employee': employee
+    })
 
 #     form = EmployeeForm(request.POST or None)
 #     if request.method == 'POST':
