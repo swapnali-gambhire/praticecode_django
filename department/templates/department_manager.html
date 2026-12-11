@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Department Manager</title>
+</head>
+<body>
+
+    <h2>Department Details</h2>
+
+    <p>Department: {{ dept.department_name }}</p>
+    <p>Department Code: {{ dept.department_code }}</p>
+
+    <h2>Manager Details</h2>
+
+    <p>Manager Name: {{ manager.manager_name }}</p>
+    <p>Manager Email: {{ manager.email }}</p>
+
+    <h2>Relationship Details</h2>
+
+    <p>Manager of Department: {{ department_manager.manager_name }}</p>
+
+    <p>Department of Manager: {{ manager_department.department_name }}</p>
+
+</body>
+</html>
