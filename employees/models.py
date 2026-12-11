@@ -2,7 +2,7 @@
 from django.db import models
 
 class Employee(models.Model):
-    name = models.CharField(max_length=100)
+    full_name = models.CharField(max_length=100)
     email = models.EmailField(unique=True)
     age = models.IntegerField()
     department = models.CharField(max_length=100)
@@ -10,4 +10,4 @@ class Employee(models.Model):
     joining_date = models.DateField(auto_now_add=True)
 
     def __str__(self):
-        return self.name
+        return self.full_name

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Employee</title>
+</head>
+<body>
+
+    <h2>Update Employee</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        Name:
+        <input type="text" name="name"
+               value="{{ employee.full_name }}">
+        <br><br>
+
+        Email:
+        <input type="email" name="email"
+               value="{{ employee.email }}">
+        <br><br>
+
+        Age:
+        <input type="number" name="age"
+               value="{{ employee.age }}">
+        <br><br>
+
+        Department:
+        <input type="text" name="department"
+               value="{{ employee.department }}">
+        <br><br>
+
+        Salary:
+        <input type="number" name="salary"
+               value="{{ employee.salary }}">
+        <br><br>
+
+        <button type="submit">Update</button>
+
+    </form>
+
+</body>
+</html>

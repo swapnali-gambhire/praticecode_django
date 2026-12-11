@@ -7,6 +7,9 @@ from django.views.generic import ListView, DetailView, RedirectView
 
 from django.shortcuts import render
 
+
+############## views in django############
+
 # simple function based view
 def hello(request):
     return render(request, 'hello.html')
@@ -88,7 +91,49 @@ class EmployeeDeleteView(DeleteView):
     template_name = 'employee_confirm_delete.html'
     success_url = reverse_lazy('all_employees')
 
-# 
+# ############## ORM ###########
+
+
+
+# CREATE - Insert new employee
+def employee_create(request):
+
+    if request.method == 'POST':
+
+        Employee.objects.create(
+            full_name=request.POST.get('name'),
+            email=request.POST.get('email'),
+            age=request.POST.get('age'),
+            department=request.POST.get('department'),
+            salary=request.POST.get('salary')
+        )
+
+        return redirect('employee_create')
+
+    return render(request, 'employee_create.html')
+
+# employee update
+
+def employee_update(request, id):
+
+    employee = Employee.objects.get(id=id)
+
+    if request.method == 'POST':
+
+        employee.full_name = request.POST.get('name')
+        employee.email = request.POST.get('email')
+        employee.age = request.POST.get('age')
+        employee.department = request.POST.get('department')
+        employee.salary = request.POST.get('salary')
+
+        employee.save()
+
+        return redirect('employee_update',id=id)
+
+    return render(request, 'employee_update.html', {
+        'employee': employee
+    })
+
 #     form = EmployeeForm(request.POST or None)
 #     if request.method == 'POST':
 #         form = EmployeeForm(request.POST)
