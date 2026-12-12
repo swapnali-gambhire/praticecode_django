@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Department Projects</title>
+</head>
+<body>
+
+    <h2>Project Details</h2>
+
+    <p>Project: {{ project.project_name }}</p>
+
+    <h2>Departments Working on This Project</h2>
+
+    {% for dept in departments %}
+        <p>{{ dept.department_name }}</p>
+    {% endfor %}
+
+    <h2>All Projects of Python Department</h2>
+
+    {% for project in python_projects %}
+        <p>{{ project.project_name }}</p>
+    {% endfor %}
+
+</body>
+</html>

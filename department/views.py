@@ -71,4 +71,51 @@ def department_employee(request):
         'department_employee.html',
         context
     )
+    
+#### many to many ######
+
+from .models import Department, Project
+from django.shortcuts import render
+
+def department_projects(request):
+
+    # Get existing departments
+    python_dept = Department.objects.get(
+        department_code="PY01"
+    )
+
+    java_dept = Department.objects.get(
+        department_code="JV01"
+    )
+
+    # Create project
+    project = Project.objects.create(
+        project_name="HR Management",
+        project_description="Employee Management System"
+    )
+
+    # Assign multiple departments to project
+    project.departments.add(
+        python_dept,
+        java_dept
+    )
+
+    # Get all departments of project
+    departments = project.departments.all()
+
+    # Get all projects of Python department
+    python_projects = python_dept.projects.all()
+
+    context = {
+        'project': project,
+        'departments': departments,
+        'python_projects': python_projects
+    }
+
+    return render(
+        request,
+        'department_projects.html',
+        context
+    )
+
 

@@ -48,5 +48,21 @@ class DepartmentEmployee(models.Model):
 
     def __str__(self):
         return self.employee_name
+    
+# ### many to many #########3
+
+class Project(models.Model):
+
+    project_name = models.CharField(max_length=100)
+    project_description = models.TextField()
+
+    departments = models.ManyToManyField(
+        Department,
+        related_name='projects'
+    )
+
+    def __str__(self):
+        return self.project_name
+
 
 
