@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'employees',
     'department',
+    'structure',   # new app
 ]
 
 MIDDLEWARE = [

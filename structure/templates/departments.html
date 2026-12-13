@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Departments</h2>
+{% for dept in departments %}
+    <h3>{{ dept.name }}</h3>
+    <ul>
+        {% for d in dept.designations.all %}
+            <li>{{ d.name }}</li>
+        {% empty %}
+            <li>No designations</li>
+        {% endfor %}
+    </ul>
+{% endfor %}
+{% endblock %}

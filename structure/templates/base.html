@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Structure</title>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'structure:departments' %}">Departments</a> |
+        <a href="{% url 'structure:designations' %}">Designations</a> |
+        <a href="{% url 'structure:roles' %}">Roles</a> |
+        <a href="{% url 'structure:permissions' %}">Permissions</a>
+    </nav>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Designations</h2>
+<table border="1" cellpadding="6">
+    <tr><th>Designation</th><th>Department</th></tr>
+    {% for d in designations %}
+    <tr>
+        <td>{{ d.name }}</td>
+        <td>{{ d.department.name }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

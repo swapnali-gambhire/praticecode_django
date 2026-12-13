@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Permissions</h2>
+<table border="1" cellpadding="6">
+    <tr><th>Module</th><th>Allowed actions</th></tr>
+    {% for module, actions in grouped.items %}
+    <tr>
+        <td>{{ module }}</td>
+        <td>{{ actions|join:" · " }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
