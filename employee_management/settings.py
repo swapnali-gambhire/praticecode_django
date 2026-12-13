@@ -42,6 +42,8 @@ INSTALLED_APPS = [
     'structure',   # new app
 ]
 
+LOGIN_URL = "/admin/login/"
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',

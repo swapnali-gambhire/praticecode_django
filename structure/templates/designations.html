@@ -1,13 +1,36 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Designations</h2>
-<table border="1" cellpadding="6">
-    <tr><th>Designation</th><th>Department</th></tr>
-    {% for d in designations %}
-    <tr>
-        <td>{{ d.name }}</td>
-        <td>{{ d.department.name }}</td>
-    </tr>
-    {% endfor %}
+<h3>Designations</h3>
+
+{% if "designation.create" in perms_list %}
+<form method="post" class="d-flex gap-2 mb-3">
+  {% csrf_token %}
+  <input type="hidden" name="op" value="create">
+  <select name="department" class="form-select">
+    {% for d in departments %}<option value="{{ d.id }}">{{ d.name }}</option>{% endfor %}
+  </select>
+  <input name="name" class="form-control" placeholder="Designation" required>
+  <button class="btn btn-primary">Add</button>
+</form>
+{% endif %}
+
+<table class="table table-bordered bg-white">
+  <tr><th>Department</th><th>Designation</th></tr>
+  {% for x in designations %}
+  <tr>
+    <td>{{ x.department.name }}</td>
+    <td>
+      {% if "designation.update" in perms_list %}
+      <form method="post" class="d-flex gap-2">
+        {% csrf_token %}
+        <input type="hidden" name="op" value="update">
+        <input type="hidden" name="id" value="{{ x.id }}">
+        <input name="name" value="{{ x.name }}" class="form-control form-control-sm">
+        <button class="btn btn-sm btn-success">Save</button>
+      </form>
+      {% else %}{{ x.name }}{% endif %}
+    </td>
+  </tr>
+  {% endfor %}
 </table>
 {% endblock %}

@@ -1,9 +1,17 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Roles</h2>
-<ul>
-    {% for role in roles %}
-        <li>{{ role.name }}</li>
-    {% endfor %}
-</ul>
+<h3>Roles</h3>
+<table class="table table-bordered bg-white">
+  <tr><th>Role</th><th>Permissions</th></tr>
+  {% for r in roles %}
+  <tr>
+    <td>{{ r.name }}</td>
+    <td>
+      {% for p in r.permissions.all %}
+        <span class="badge bg-secondary">{{ p }}</span>
+      {% empty %}-{% endfor %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
 {% endblock %}

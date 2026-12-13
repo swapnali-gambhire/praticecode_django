@@ -1,14 +1,41 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Departments</h2>
-{% for dept in departments %}
-    <h3>{{ dept.name }}</h3>
-    <ul>
-        {% for d in dept.designations.all %}
-            <li>{{ d.name }}</li>
-        {% empty %}
-            <li>No designations</li>
-        {% endfor %}
-    </ul>
-{% endfor %}
+<h3>Departments</h3>
+
+{% if "department.create" in perms_list %}
+<form method="post" class="d-flex gap-2 mb-3">
+  {% csrf_token %}
+  <input type="hidden" name="op" value="create">
+  <input name="name" class="form-control" placeholder="New department" required>
+  <button class="btn btn-primary">Add</button>
+</form>
+{% endif %}
+
+<table class="table table-bordered bg-white">
+  <tr><th>Name</th><th>Actions</th></tr>
+  {% for d in departments %}
+  <tr>
+    <td>{{ d.name }}</td>
+    <td class="d-flex gap-2">
+      {% if "department.update" in perms_list %}
+      <form method="post" class="d-flex gap-2">
+        {% csrf_token %}
+        <input type="hidden" name="op" value="update">
+        <input type="hidden" name="id" value="{{ d.id }}">
+        <input name="name" value="{{ d.name }}" class="form-control form-control-sm">
+        <button class="btn btn-sm btn-success">Save</button>
+      </form>
+      {% endif %}
+      {% if "department.delete" in perms_list %}
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="op" value="delete">
+        <input type="hidden" name="id" value="{{ d.id }}">
+        <button class="btn btn-sm btn-danger">Delete</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
 {% endblock %}
